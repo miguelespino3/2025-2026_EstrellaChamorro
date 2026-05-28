@@ -1,0 +1,161 @@
+<div class="panel-vete-wrapper">
+  <div id="seccion-agenda">
+    <div class="header-vete">
+      <h1>Mi Perfil Profesional</h1>
+      <p>Gestiona tu información y revisa tus próximas consultas</p>
+    </div>
+
+    <section class="card-vete-vertical">
+      <div id="info-vete">
+        <p class="loader">Cargando perfil...</p>
+      </div>
+    </section>
+
+    <section class="card-vete-vertical">
+      <div class="agenda-header-simple">
+        <span class="icon-bg">📅</span>
+        <h3>Mis Citas Próximas</h3>
+      </div>
+      <div id="lista-citas-vete">
+        <p class="loader">Cargando agenda...</p>
+      </div>
+    </section>
+
+    <div
+      id="formulario-atencion"
+      style="display: none; margin-top: 20px"
+      class="card-vete-vertical">
+      <h3 style="color: #07831b">💉 Registrar Atención Clínica</h3>
+      <form id="form-historial">
+        <input type="hidden" id="hist-id-mascota" value="" />
+        <input type="hidden" id="hist-id-cita" value="" />
+        <div class="field">
+          <label for="hist-descripcion">Descripción</label>
+          <input
+            type="text"
+            id="hist-descripcion"
+            placeholder="Ej: Vacunación anual"
+            required />
+        </div>
+        <div class="field" style="margin-top: 10px">
+          <label for="hist-observaciones">Observaciones Médicas</label>
+          <textarea
+            id="hist-observaciones"
+            placeholder="Detalla el tratamiento..."
+            rows="4"
+            required></textarea>
+        </div>
+        <div style="margin-top: 15px">
+          <button type="submit" class="btn-enviar">Guardar en Historial</button>
+          <button
+            type="button"
+            onclick="cancelarAtencion()"
+            style="
+              background: #ccc;
+              border: none;
+              padding: 10px 20px;
+              border-radius: 5px;
+              cursor: pointer;
+            ">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div
+      id="historial-previo"
+      style="
+        display: none;
+        margin-top: 20px;
+        background: #f0f7f0;
+        border: 1px solid #c8e6c9;
+      "
+      class="card-vete-vertical">
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        ">
+        <h3 style="color: #2e7d32">📜 Historial Clínico Anterior</h3>
+        <button
+          onclick="cerrarHistorial()"
+          style="
+            background: none;
+            border: none;
+            color: red;
+            cursor: pointer;
+            font-size: 1.5rem;
+          ">
+          &times;
+        </button>
+      </div>
+      <div id="contenido-historial-mascota">
+        <p class="loader">Consultando archivos...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="seccion-buzon" style="display: none">
+    <div class="header-vete">
+      <h1>Buzón de Consultas</h1>
+      <p>Mensajes directos de los clientes</p>
+    </div>
+    <section class="card-vete-vertical">
+      <div id="lista-consultas" class="consultas-grid">
+        <p style="text-align: center; padding: 20px; opacity: 0.5">
+          Cargando mensajes...
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div id="seccion-historial-general" style="display: none">
+    <div class="header-vete">
+      <h1>Consulta de Historiales Clínicos</h1>
+      <p>Busca una mascota para revisar todos sus antecedentes</p>
+    </div>
+    <section class="card-vete-vertical">
+      <div style="display: flex; gap: 10px; margin-bottom: 20px">
+        <input
+          type="text"
+          id="busqueda-mascota-historial"
+          placeholder="Escribe el nombre de la mascota..."
+          style="
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+          " />
+        <button
+          onclick="buscarHistorialGeneral()"
+          class="btn-enviar"
+          style="width: auto; margin-top: 0">
+          Buscar
+        </button>
+      </div>
+
+      <div id="resultados-busqueda-mascotas" style="margin-bottom: 20px"></div>
+
+      <div
+        id="visor-historial-general"
+        style="
+          display: none;
+          background: white;
+          padding: 20px;
+          border-radius: 10px;
+          border: 1px solid #e0e0e0;
+        ">
+        <h3
+          id="titulo-mascota-seleccionada"
+          style="
+            color: #2e7d32;
+            border-bottom: 2px solid #2e7d32;
+            padding-bottom: 10px;
+          "></h3>
+        <div id="lista-historial-vacia"></div>
+      </div>
+    </section>
+  </div>
+</div>

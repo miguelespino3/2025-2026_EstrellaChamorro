@@ -1,0 +1,40 @@
+<header class="header">
+  <div class="container header-content">
+    <h1 class="logo">
+      <img src="img/LOGO.png" alt="Animalia Logo" />
+    </h1>
+    <button class="menu-toggle">☰</button>
+    <nav class="menu">
+      <a href="#" class="nav-link" data-vista="alimentacion">Alimentación</a>
+      <a href="#" class="nav-link" data-vista="descanso">Descanso</a>
+      <a href="#" class="nav-link" data-vista="juguetes">Juguetes</a>
+      <a href="#" class="nav-link" data-vista="higiene">Higiene</a>
+      <a
+        href="#"
+        class="nav-link"
+        data-vista="inicio"
+        style="color: #07831b; font-weight: bold"
+        >Volver a Clínica</a
+      >
+      <span
+        class="cart-icon"
+        onclick="abrirCarrito()"
+        style="cursor: pointer; margin-left: 10px">
+        🛒 <span id="cart-count"></span>
+      </span>
+    </nav>
+
+    <div class="user-menu">
+      <div id="auth-guest-pet">
+        <a href="#" class="nav-link btn-login" data-vista="login">Entrar</a>
+        <a href="#" class="nav-link btn-register" data-vista="registro"
+          >Registro</a
+        >
+      </div>
+      <div id="auth-user-pet" style="display: none">
+        <span class="user-name"></span> 👋
+        <a href="api/logout.php" class="nav-link btn-logout">Salir</a>
+      </div>
+    </div>
+  </div>
+</header>

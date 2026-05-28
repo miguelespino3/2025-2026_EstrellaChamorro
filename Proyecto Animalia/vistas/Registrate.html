@@ -1,0 +1,62 @@
+
+<div id="vista-registro">
+  <main class="main-content">
+    <section class="left-panel">
+      <div class="overlay">
+        <h1>Cuidado profesional para tus compañeros más queridos.</h1>
+        <p>
+          Únete a la familia Animalia para obtener los mejores servicios veterinarios y productos para mascotas. Cuidamos de cada animal como si fuera nuestro.
+        </p>
+      </div>
+    </section>
+
+    <section class="right-panel">
+      <h2>Crear una cuenta nueva</h2>
+      <p class="subtitle">Regístrate para comenzar a gestionar tus citas y pedidos.</p>
+
+      <div class="tab-buttons">
+  <a href="#" class="nav-link" data-vista="login">Acceder</a>
+  <button class="active">Crear una cuenta nueva</button>
+</div>
+
+      <form class="login-form" action="api/Registro.php" method="POST" autocomplete="off">
+        <label for="name">Nombre Usuario</label>
+        <div class="input-icon">
+          <input type="text" id="name" name="name" placeholder="Tu nombre de usuario" required />
+          <span class="icon">👤</span>
+        </div>
+
+        <label for="email">Correo electrónico</label>
+        <div class="input-icon">
+          <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required />
+          <span class="icon">📧</span>
+        </div>
+
+        <label for="password">Contraseña</label>
+        <div class="input-icon">
+          <input type="password" id="password" name="password" placeholder="••••••••" required />
+          <span class="icon">🔒</span>
+        </div>
+
+        <label for="confirm-password">Confirmar contraseña</label>
+        <div class="input-icon">
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="••••••••" required />
+          <span class="icon">🔒</span>
+        </div>
+
+        <button type="submit" class="btn-submit">Registrarse</button>
+      </form>
+
+      <p class="footer-note" style="margin-top: 20px; font-size: 13px; color: #555;">
+        Al registrarte, aceptas nuestros
+        <a href="#">Términos de Servicio</a> y
+        <a href="#">Política de Privacidad</a>.
+      </p>
+    </section>
+  </main>
+
+
+
+</body>
+</div>
+</html>

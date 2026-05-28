@@ -1,0 +1,296 @@
+<style>
+  body.user-logged #contenedor-botones-sesion {
+    display: none !important;
+  }
+  body.user-logged #aviso-logueado {
+    display: block !important;
+  }
+  .grid-citas {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 30px;
+  }
+  @media (max-width: 800px) {
+    .grid-citas {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div id="vista-citas">
+  <main class="container" style="padding: 20px">
+    <section style="text-align: center; margin-bottom: 30px">
+      <h2 style="color: #2e7d32">Reservar Cita</h2>
+    </section>
+
+    <div class="grid-citas">
+      <div
+        style="
+          background: #fff;
+          padding: 25px;
+          border-radius: 12px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        ">
+        <form id="form-reserva-cita">
+          <label><strong>1. ¿Para qué mascota es la cita?</strong></label>
+          <select
+            id="id_mascota"
+            style="
+              width: 100%;
+              padding: 10px;
+              margin-top: 5px;
+              border-radius: 4px;
+              border: 1px solid #ccc;
+            "
+            required>
+            <option selected disabled value="">Selecciona tu mascota</option>
+          </select>
+          <div style="margin-bottom: 20px">
+            <p style="font-size: 0.85em; color: #666">
+              ¿No aparece?
+              <button
+                type="button"
+                onclick="abrirModalMascota()"
+                style="
+                  background: none;
+                  border: none;
+                  color: #2e7d32;
+                  text-decoration: underline;
+                  cursor: pointer;
+                ">
+                Regístrala aquí
+              </button>
+            </p>
+          </div>
+
+          <label><strong>2. Selecciona Especialista</strong></label>
+          <select
+            id="id_veterinario"
+            style="
+              width: 100%;
+              padding: 10px;
+              margin: 5px 0 20px 0;
+              border-radius: 4px;
+              border: 1px solid #ccc;
+            "
+            required>
+            <option value="" disabled selected>
+              ¿Con quién quieres la cita?
+            </option>
+            <option value="14">Dr. Carlos Sánchez (Cardiología)</option>
+            <option value="4">Dra. Laura Fernández (Medicina General)</option>
+            <option value="3">Dr. Roberto García (Cirugía Avanzada)</option>
+            <option value="16">Dra. Eva Real (Medicina General)</option>
+          </select>
+
+          <div style="display: flex; gap: 15px; margin-bottom: 20px">
+            <div style="flex: 1">
+              <label><strong>3. Fecha</strong></label>
+              <input
+                type="date"
+                id="fecha-cita"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                "
+                required />
+            </div>
+            <div style="flex: 1">
+              <label><strong>4. Hora</strong></label>
+              <select
+                id="hora-cita"
+                style="
+                  width: 100%;
+                  padding: 10px;
+                  border: 1px solid #ccc;
+                  border-radius: 4px;
+                "
+                required>
+                <option value="" disabled selected>Elige día primero</option>
+              </select>
+            </div>
+          </div>
+
+          <label><strong>5. Motivo de la visita</strong></label>
+          <textarea
+            id="motivo-cita"
+            style="
+              width: 100%;
+              padding: 10px;
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              height: 80px;
+            "
+            required></textarea>
+
+          <div
+            id="contenedor-botones-sesion"
+            style="display: flex; gap: 10px; margin-top: 20px">
+            <button
+              type="button"
+              class="nav-link"
+              data-vista="login"
+              style="
+                flex: 1;
+                padding: 10px;
+                background: #2e7d32;
+                color: white;
+                border: none;
+                border-radius: 4px;
+              ">
+              Logueate para pedir cita
+            </button>
+          </div>
+          <div
+            id="aviso-logueado"
+            style="
+              display: none;
+              text-align: center;
+              padding: 10px;
+              background: #e8f5e9;
+              color: #2e7d32;
+              border-radius: 4px;
+              margin-top: 15px;
+            ">
+            ✅ Sesión activa
+          </div>
+        </form>
+      </div>
+
+      <div
+        style="
+          background: #f1f8e9;
+          padding: 25px;
+          border-radius: 12px;
+          border-left: 6px solid #2e7d32;
+          height: fit-content;
+        ">
+        <h4 style="margin-top: 0; color: #2e7d32">Resumen</h4>
+        <p><strong>Fecha:</strong> <span id="resumen-fecha">—</span></p>
+        <p><strong>Hora:</strong> <span id="resumen-hora">—</span></p>
+        <button
+          id="btn-confirmar-cita"
+          type="button"
+          style="
+            width: 100%;
+            padding: 12px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+          ">
+          Confirmar Cita
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div
+  id="modal-nueva-mascota"
+  style="
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+  ">
+  <div
+    style="
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    ">
+    <h3 style="margin-top: 0; color: #2e7d32">Registrar Nueva Mascota</h3>
+    <form id="form-nueva-mascota">
+      <label>Nombre:</label>
+      <input
+        type="text"
+        id="reg-nombre"
+        style="
+          width: 100%;
+          margin-bottom: 12px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        "
+        required />
+      <label>Especie:</label>
+      <select
+        id="reg-especie"
+        style="
+          width: 100%;
+          margin-bottom: 12px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        "
+        required>
+        <option value="Perro">Perro</option>
+        <option value="Gato">Gato</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <label>Raza:</label>
+      <input
+        type="text"
+        id="reg-raza"
+        style="
+          width: 100%;
+          margin-bottom: 12px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        " />
+      <label>Edad:</label>
+      <input
+        type="number"
+        id="reg-edad"
+        style="
+          width: 100%;
+          margin-bottom: 15px;
+          padding: 10px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        " />
+      <button
+        type="submit"
+        style="
+          width: 100%;
+          padding: 12px;
+          background: #2e7d32;
+          color: white;
+          border: none;
+          border-radius: 4px;
+          font-weight: bold;
+          cursor: pointer;
+        ">
+        Guardar Mascota
+      </button>
+      <button
+        type="button"
+        onclick="cerrarModalMascota()"
+        style="
+          width: 100%;
+          margin-top: 10px;
+          background: none;
+          border: none;
+          color: #666;
+          cursor: pointer;
+        ">
+        Cancelar
+      </button>
+    </form>
+  </div>
+</div>

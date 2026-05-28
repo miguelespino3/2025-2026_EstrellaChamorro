@@ -1,0 +1,94 @@
+<header class="header">
+  <div class="container header-content">
+    <h1 class="logo">
+      <a href="#" class="nav-link" data-vista="inicio">
+        <img src="img/LOGO.png" alt="Animalia Logo" style="max-width: 150px" />
+      </a>
+    </h1>
+    <button class="menu-toggle">☰</button>
+    <nav class="menu">
+      <a href="#" class="nav-link nav-general" data-vista="inicio">Clínica</a>
+      <a href="#" class="nav-link nav-general" data-vista="servicios"
+        >Servicios</a
+      >
+      <a href="#" class="nav-link nav-general" data-vista="citas">Citas</a>
+      <a href="#" class="nav-link nav-general" data-vista="contacto"
+        >Contacto</a
+      >
+      <a href="#" class="nav-link nav-general" data-vista="petshop">PetShop</a>
+
+      <div class="user-menu">
+        <div id="auth-guest">
+          <a href="#" class="nav-link btn-login" data-vista="login"
+            >Iniciar sesión</a
+          >
+          <a href="#" class="nav-link btn-register" data-vista="registro"
+            >Registrarse</a
+          >
+        </div>
+
+        <div id="auth-user" style="display: none">
+          <span id="user-name"></span> 👋
+          <a
+            href="#"
+            class="nav-link"
+            data-vista="panel-admin"
+            id="link-admin"
+            style="
+              display: none;
+              color: #d32f2f; /* Color rojo para diferenciarlo */
+              border-bottom: 2px solid;
+              margin-right: 10px;
+            "
+            >Panel Control</a
+          >
+          <a
+            href="#"
+            class="nav-link"
+            data-vista="panel-vete"
+            id="link-veterinario"
+            style="
+              display: none;
+              color: #07831b;
+              border-bottom: 2px solid;
+              margin-right: 10px;
+            "
+            >Mi Agenda</a
+          >
+
+          <a
+            href="#"
+            class="nav-link"
+            data-vista="panel-vete"
+            id="link-historial"
+            onclick="setTimeout(() => mostrarSeccionVete('historial'), 150)"
+            style="
+              display: none;
+              color: #07831b;
+              border-bottom: 2px solid;
+              margin-right: 10px;
+            "
+            >Historial Clínico</a
+          >
+
+          <a
+            href="#"
+            class="nav-link"
+            data-vista="panel-vete"
+            id="link-buzon"
+            onclick="setTimeout(() => mostrarSeccionVete('buzon'), 150)"
+            style="
+              display: none;
+              color: #07831b;
+              border-bottom: 2px solid;
+              margin-right: 10px;
+            "
+            >Buzón</a
+          >
+
+          <a href="api/logout.php" class="nav-link btn-logout">Cerrar sesión</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>

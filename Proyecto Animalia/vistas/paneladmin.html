@@ -1,0 +1,142 @@
+<div id="panel-admin" class="vista" style="display: none">
+  <div class="container admin-container">
+    <header class="admin-header">
+      <h1>🛡️ Panel de Control</h1>
+      <br />
+      <p>
+        Bienvenida, <span id="nombre-admin-chat">Estrella</span>. ¿Qué gestión
+        deseas realizar hoy?
+      </p>
+      <br />
+    </header>
+
+    <div class="admin-tabs">
+      <button class="tab-btn active" onclick="mostrarSubSeccion('buzon')">
+        <span class="icon">📥</span>
+        <span class="text">Buzón de Consultas</span>
+      </button>
+
+      <button class="tab-btn" onclick="mostrarSubSeccion('productos')">
+        <span class="icon">🛒</span>
+        <span class="text">Gestión de Productos</span>
+      </button>
+
+      <button class="tab-btn" onclick="mostrarSubSeccion('veterinarios')">
+        <span class="icon">👨‍⚕️</span>
+        <span class="text">Alta de Personal</span>
+      </button>
+    </div>
+
+    <div id="sub-buzon" class="sub-seccion-contenido">
+      <h3>📥 Mensajes de Contacto (Administración)</h3>
+      <div id="lista-mensajes-admin">
+        <p>Cargando mensajes del servidor...</p>
+      </div>
+    </div>
+
+    <div id="sub-productos" class="sub-seccion-contenido" style="display: none">
+      <h3>🛒 Añadir nuevo producto al PetShop</h3>
+      <form id="form-admin-productos" class="admin-form">
+        <input
+          type="text"
+          id="prod-nombre"
+          name="nombre"
+          placeholder="Nombre del Producto"
+          required />
+
+        <input
+          type="text"
+          id="prod-desc"
+          name="descripcion"
+          placeholder="Descripción corta"
+          required />
+
+        <input
+          type="number"
+          id="prod-precio"
+          name="precio"
+          placeholder="Precio (€)"
+          step="0.01"
+          required />
+
+        <select id="prod-categoria" name="categoria" class="form-control">
+          <option value="alimentacion">Alimentación</option>
+          <option value="juguetes">Juguetes</option>
+          <option value="higiene">Higiene</option>
+          <option value="accesorios">Accesorios</option>
+        </select>
+
+        <input
+          type="text"
+          id="prod-img"
+          name="imagen"
+          placeholder="Ruta imagen (ej: img/pienso.jpg)" />
+
+        <button type="submit" class="btn-guardar">Guardar en Tienda</button>
+      </form>
+    </div>
+
+    <div
+      id="sub-veterinarios"
+      class="sub-seccion-contenido"
+      style="display: none">
+      <div class="form-card">
+        <h3 style="text-align: center; margin-bottom: 20px">
+          👨‍⚕️ Registro de Veterinario
+        </h3>
+
+        <form id="form-admin-vete" class="admin-form">
+          <input
+            type="text"
+            name="nombre"
+            placeholder="Nombre y Apellidos (Ej: Dra. Eva Real)"
+            required />
+          <input
+            type="text"
+            name="usuario"
+            placeholder="Nombre de usuario (Login)"
+            required />
+          <input
+            type="password"
+            name="password"
+            placeholder="Contraseña de acceso"
+            required />
+          <input type="email" name="email" placeholder="Email (opcional)" />
+          <input
+            type="text"
+            name="telefono"
+            placeholder="Teléfono de contacto"
+            required />
+          <input
+            type="text"
+            name="especialidad"
+            placeholder="Especialidad médica"
+            required />
+
+          <textarea
+            name="biografia"
+            placeholder="Breve biografía profesional"
+            rows="3"
+            style="
+              width: 100%;
+              padding: 12px;
+              border: 1px solid #ddd;
+              border-radius: 8px;
+              background: #f9f9f9;
+              font-family: inherit;
+              resize: none;
+            "></textarea>
+
+          <input
+            type="text"
+            name="foto"
+            placeholder="Ruta de la foto (Ej: img/EvaReal.jpg)" />
+
+          <button type="submit" class="btn-guardar">
+            Dar de Alta al Equipo
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

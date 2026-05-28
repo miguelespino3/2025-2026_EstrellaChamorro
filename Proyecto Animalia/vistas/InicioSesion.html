@@ -1,0 +1,74 @@
+
+
+  <div id="vista-login">
+    <main class="main-content">
+      <section class="left-panel">
+        <div class="overlay">
+          <h1>Cuidado profesional para tus compañeros más queridos.</h1>
+          <p>
+            Únete a la familia Animalia para obtener los mejores servicios
+            veterinarios y productos para mascotas. Cuidamos de cada animal como
+            si fuera nuestro.
+          </p>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <h2>Bienvenido de nuevo</h2>
+        <p class="subtitle">
+          Inicia sesión para gestionar tus citas y pedidos.
+        </p>
+
+        <div class="tab-buttons">
+          <button class="active">Acceder</button>
+          <a href="#" class="nav-link btn-create-acc" data-vista="registro">Crear una cuenta nueva</a>
+        </div>
+
+        <form
+          class="login-form"
+          action="api/login.php"
+          method="POST"
+          autocomplete="off">
+          <label for="text">Usuario</label>
+          <div class="input-icon">
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="pepito32"
+              required />
+            <span class="icon">📧</span>
+          </div>
+
+          <label for="password" class="password-label">
+            Contraseña
+            <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          </label>
+          <div class="input-icon">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••"
+              required />
+            <span class="icon">🔒</span>
+          </div>
+
+          <button type="submit" class="btn-submit">Entrar</button>
+        </form>
+
+    
+        <br>
+        <br>
+        <p class="footer-note">
+          Al acceder, aceptas nuestros
+          <a href="#">Términos de Servicio</a> y
+          <a href="#">Política de Privacidad</a>.
+        </p>
+      </section>
+    </main>
+
+
+  </body>
+  </div>
+</html>
